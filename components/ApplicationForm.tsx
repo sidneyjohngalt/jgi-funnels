@@ -317,7 +317,7 @@ export default function ApplicationForm({
       sub: "Optional. Skip straight to picking a time if you like.",
     },
     {
-      title: first ? `Last step, ${first}: pick a time with Michael.` : "Last step: pick a time with Michael.",
+      title: "Last step: pick a time with CEO Michael Gegelman.",
       sub: null,
     },
   ];

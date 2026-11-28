@@ -31,10 +31,7 @@
   background: var(--ivory);
 }
 .raiseTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  margin: 0;
   font-size: 15px;
 }
 .raiseTop strong {

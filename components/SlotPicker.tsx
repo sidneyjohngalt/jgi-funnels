@@ -88,14 +88,9 @@ export default function SlotPicker() {
     <div className={s.wrap}>
       {/* Honest scarcity: the real raise figures, and the real number of open times on Michael's calendar. */}
       <div className={s.scarcity}>
-        <div className={s.raiseTop}>
-          <span>
-            <strong>${(RAISE.raised / 1e6).toFixed(3)}M</strong> committed
-          </span>
-          <span>
-            of <strong>${(RAISE.total / 1e6).toFixed(2)}M</strong>
-          </span>
-        </div>
+        <p className={s.raiseTop}>
+          <strong>${(RAISE.raised / 1e6).toFixed(3)}M</strong> committed of <strong>${(RAISE.total / 1e6).toFixed(2)}M</strong>
+        </p>
         <div className={s.barRow}>
           <div className={s.bar} aria-hidden="true">
             <div className={s.barFill} style={{ width: `${pct}%` }} />
