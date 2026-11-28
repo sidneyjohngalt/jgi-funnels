@@ -24,8 +24,8 @@
 /* Honest scarcity: the real raise, and the real number of open times. */
 .scarcity {
   display: grid;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: 6px;
+  padding: 12px 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   background: var(--ivory);
@@ -42,8 +42,18 @@
   font-weight: 500;
   font-size: 22px;
 }
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pct {
+  font: 700 14px/1 var(--font-body);
+  color: var(--gold-text);
+}
 .bar {
-  height: 8px;
+  flex: 1;
+  height: 11px;
   border-radius: 999px;
   background: #e6dcc8;
   overflow: hidden;

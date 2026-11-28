@@ -96,20 +96,20 @@ export default function SlotPicker() {
             of <strong>${(RAISE.total / 1e6).toFixed(2)}M</strong>
           </span>
         </div>
-        <div className={s.bar} aria-hidden="true">
-          <div className={s.barFill} style={{ width: `${pct}%` }} />
+        <div className={s.barRow}>
+          <div className={s.bar} aria-hidden="true">
+            <div className={s.barFill} style={{ width: `${pct}%` }} />
+          </div>
+          <span className={s.pct}>{pct}%</span>
         </div>
-        <p className={s.left}>
-          {pct}% of the raise committed.{" "}
-          {openTimes ? (
-            <>
-              <strong>
-                {openTimes} {openTimes === 1 ? "time" : "times"}
-              </strong>{" "}
-              open with Michael in the next {byDay.size} days.
-            </>
-          ) : null}
-        </p>
+        {openTimes ? (
+          <p className={s.left}>
+            <strong>
+              {openTimes} {openTimes === 1 ? "time" : "times"}
+            </strong>{" "}
+            open with Michael in the next {byDay.size} days.
+          </p>
+        ) : null}
       </div>
 
 

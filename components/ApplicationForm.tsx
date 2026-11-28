@@ -318,7 +318,7 @@ export default function ApplicationForm({
     },
     {
       title: first ? `Last step, ${first}: pick a time with Michael.` : "Last step: pick a time with Michael.",
-      sub: "Leave yourself a few days to go through the resources first.",
+      sub: null,
     },
   ];
 
