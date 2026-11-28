@@ -29,3 +29,55 @@
 .stacked {
   grid-template-columns: 1fr;
 }
+
+/* Compact: country tag inside the number box. The input class from the form styles the outer box. */
+.compact {
+  display: flex !important;
+  align-items: stretch;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.compact:focus-within {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 1px;
+}
+.prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 12px;
+  border-right: 1px solid var(--hairline);
+  background: var(--ivory);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.prefix::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ink-muted);
+  border-bottom: 1.5px solid var(--ink-muted);
+  transform: rotate(45deg) translateY(-2px);
+}
+.prefixSelect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.compactInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0 12px;
+}
+.compactInput:focus {
+  outline: none;
+}

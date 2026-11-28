@@ -20,6 +20,8 @@ type Answers = {
   participationInterest: string;
   heardFrom: string;
   questions: string;
+  contribution: string;
+  contributionDetail: string;
 };
 
 const STEP_COUNT = 5;
@@ -33,6 +35,7 @@ export default function ApplicationForm({
   prefill,
   investorTypes,
   participation,
+  contribution = [],
   initialStep = 0,
   fromWebinar = false,
 }: {
@@ -42,6 +45,8 @@ export default function ApplicationForm({
   prefill: Partial<Answers>;
   investorTypes: Choice[];
   participation: Choice[];
+  /** Options for "How could you contribute to the project?" (optional, last question). */
+  contribution?: Choice[];
 }) {
   const router = useRouter();
   const [step, setStep] = useState(initialStep);
@@ -64,7 +69,11 @@ export default function ApplicationForm({
     participationInterest: "",
     heardFrom: "",
     questions: "",
+    contribution: "",
+    contributionDetail: "",
   });
+  // Phone-only capture: the last number sent, so it goes once per number.
+  const captured = useRef("");
 
   // Keep where people came from (webinar emails, ads) for the GHL note.
   useEffect(() => {
@@ -132,13 +141,34 @@ export default function ApplicationForm({
     return { ok: res.ok && data.ok, data };
   }
 
+  /** Save a valid mobile number as soon as it is typed, so a half-finished application can still be followed up. */
+  function captureNumber() {
+    if (!validLocalNumber(phoneCountry, a.phone)) return;
+    const e164 = toE164(phoneCountry, a.phone);
+    if (captured.current === e164) return;
+    captured.current = e164;
+    let attribution = {};
+    try {
+      attribution = JSON.parse(sessionStorage.getItem("jgi_attr") || "{}");
+    } catch {}
+    post("/api/apply/start", {
+      partial: true,
+      phone: e164,
+      firstName: a.firstName,
+      lastName: a.lastName,
+      email: a.email,
+      organization: a.organization,
+      attribution,
+    }).catch(() => undefined);
+  }
+
   function validateStep(): Record<string, string> {
     const e: Record<string, string> = {};
     if (step === 0) {
+      if (!validLocalNumber(phoneCountry, a.phone)) e.phone = "Please enter your mobile number, with area code.";
       if (!a.firstName.trim()) e.firstName = "Please enter your first name.";
       if (!a.lastName.trim()) e.lastName = "Please enter your last name.";
       if (!/^[^ @]+@[^ @]+[.][^ @]{2,}$/.test(a.email.trim())) e.email = "Please enter a valid email address.";
-      if (!validLocalNumber(phoneCountry, a.phone)) e.phone = "Please enter your mobile number, with area code.";
     }
     if (step === 1 && !a.investorType) e.investorType = "Please choose the closest match.";
     if (step === 2 && !a.participationInterest) e.participationInterest = "Please choose one.";
@@ -167,6 +197,7 @@ export default function ApplicationForm({
           lastName: a.lastName,
           email: a.email,
           phone: toE164(phoneCountry, a.phone),
+          organization: a.organization,
           smsConsent,
           attribution,
         });
@@ -208,10 +239,11 @@ export default function ApplicationForm({
       </span>
     ) : null;
 
+  /** Text field with its label inside the box (placeholder); the real label stays for screen readers. */
   const input = (k: keyof Answers, label: string, type = "text", autoComplete?: string, optional?: boolean) => (
     <label className={f.field} htmlFor={`f-${k}`}>
-      <span className={f.label}>
-        {label} {optional ? <span className={f.optional}>(optional)</span> : null}
+      <span className="sr-only">
+        {label} {optional ? "(optional)" : "(required)"}
       </span>
       <input
         id={`f-${k}`}
@@ -219,8 +251,10 @@ export default function ApplicationForm({
         type={type}
         value={a[k]}
         onChange={set(k)}
+        placeholder={optional ? `${label} (optional)` : `${label} *`}
         autoComplete={autoComplete}
         aria-invalid={!!errors[k]}
+        aria-required={!optional}
         aria-describedby={errors[k] ? `e-${k}` : undefined}
         inputMode={type === "tel" ? "tel" : type === "email" ? "email" : undefined}
       />
@@ -268,7 +302,7 @@ export default function ApplicationForm({
   const heads: { title: ReactNode; sub: ReactNode }[] = [
     {
       title: "Let’s start with you.",
-      sub: "We use these only to reach you about your application and your call.",
+      sub: null,
     },
     {
       title: first ? `Thanks, ${first}. Which best describes you?` : "Which best describes you?",
@@ -280,11 +314,11 @@ export default function ApplicationForm({
     },
     {
       title: "Anything Michael should know?",
-      sub: "All optional. Add a line or two, or go straight to picking a time.",
+      sub: "Optional. Skip straight to picking a time if you like.",
     },
     {
       title: first ? `Last step, ${first}: pick a time with Michael.` : "Last step: pick a time with Michael.",
-      sub: "Choose a time that leaves you room to go through the resources first. You get them the moment you book.",
+      sub: "Leave yourself a few days to go through the resources first.",
     },
   ];
 
@@ -316,7 +350,7 @@ export default function ApplicationForm({
       <h2 ref={headingRef} tabIndex={-1} className={f.q}>
         {heads[step].title}
       </h2>
-      <p className={f.qSub}>{heads[step].sub}</p>
+      {heads[step].sub ? <p className={f.qSub}>{heads[step].sub}</p> : null}
     </div>
   );
 
@@ -345,43 +379,45 @@ export default function ApplicationForm({
         <div className={f.fields}>
           {step === 0 ? (
             <>
-              <div className={`${f.row} ${f.row2}`}>
-                {input("firstName", "First name", "text", "given-name")}
-                {input("lastName", "Last name", "text", "family-name")}
-              </div>
-              {input("email", "Email address", "email", "email")}
               <div className={f.field}>
+                <label className="sr-only" htmlFor="f-phone">
+                  Mobile number (required)
+                </label>
                 <PhoneField
+                  compact
                   country={phoneCountry}
                   number={a.phone}
                   onCountry={setPhoneCountry}
                   onNumber={(v) => setA((p) => ({ ...p, phone: v }))}
-                  showLabels={{ country: "Country", labelClassName: f.label }}
-                  selectClassName={f.input}
+                  onBlur={captureNumber}
+                  placeholder="Mobile number *"
                   inputClassName={`${f.input} ${errors.phone ? f.invalid : ""}`}
                   invalid={!!errors.phone}
                   describedBy={errors.phone ? "e-phone" : undefined}
                 />
                 {err("phone")}
               </div>
-              {/* SMS consent wording from CRM (A2P-ready, board 20 Nov 10:24). Optional and unticked. Counsel reviews later. */}
+              <div className={`${f.row} ${f.row2}`}>
+                {input("firstName", "First name", "text", "given-name")}
+                {input("lastName", "Last name", "text", "family-name")}
+              </div>
+              {input("email", "Email address", "email", "email")}
+              {input("organization", "Firm or organization", "text", "organization", true)}
+              {/* SMS consent, shortened 27 Nov at Sidney's request (HELP line removed). Optional and unticked. Counsel and CRM to confirm for A2P. */}
               <label className={f.check} htmlFor="f-smsConsent">
                 <input id="f-smsConsent" type="checkbox" checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)} />
                 <span className={f.checkText}>
-                  I agree to receive text messages from John Galt Institute about my application and my call with
-                  Michael. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for
-                  help. Consent is not a condition of applying. See our{" "}
+                  I agree to receive texts from John Galt Institute about my application. Message frequency varies.
+                  Message and data rates may apply. Reply STOP to opt out. Not required to apply.{" "}
                   <a href="https://www.johngaltinstitute.com/privacy-policy" target="_blank" rel="noopener">
-                    Privacy Policy
+                    Privacy
                   </a>{" "}
-                  and{" "}
+                  ·{" "}
                   <a href="https://www.johngaltinstitute.com/terms-of-use" target="_blank" rel="noopener">
                     Terms
                   </a>
-                  .
                 </span>
               </label>
-              <p className={f.reassure}>Private. Never shared or sold. Applying is not a commitment.</p>
             </>
           ) : null}
 
@@ -391,15 +427,35 @@ export default function ApplicationForm({
 
           {step === 3 ? (
             <>
-              <div className={`${f.row} ${f.row2}`}>
-                {input("organization", "Firm or organization", "text", "organization")}
-                {input("state", "State or country", "text", "address-level1")}
-              </div>
-              {input("heardFrom", "How did you hear about us?", "text")}
-              <label className={f.field} htmlFor="f-questions">
-                <span className={f.label}>What would you most like to cover on your call?</span>
-                <textarea id="f-questions" className={f.textarea} value={a.questions} onChange={set("questions")} />
+              <label className={f.field} htmlFor="f-contribution">
+                <span className="sr-only">How could you contribute to the project? (optional)</span>
+                <select
+                  id="f-contribution"
+                  className={`${f.input} ${f.select} ${a.contribution ? "" : f.placeholderish}`}
+                  value={a.contribution}
+                  onChange={set("contribution")}
+                >
+                  <option value="">How could you contribute to the project? (optional)</option>
+                  {contribution.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
               </label>
+              {a.contribution ? (
+                <label className={f.field} htmlFor="f-contributionDetail">
+                  <span className="sr-only">Please say a little more (optional)</span>
+                  <textarea
+                    id="f-contributionDetail"
+                    className={f.textarea}
+                    rows={3}
+                    value={a.contributionDetail}
+                    onChange={set("contributionDetail")}
+                    placeholder="Please say a little more, for example which network or field (optional)"
+                  />
+                </label>
+              ) : null}
             </>
           ) : null}
         </div>
@@ -418,8 +474,8 @@ export default function ApplicationForm({
         </div>
         {step === 0 ? (
           <p className={f.consent}>
-            By continuing, you agree that John Galt Institute may email you about your application and your call. You
-            can unsubscribe at any time.
+            By continuing, you agree we may email you about your application and call. Unsubscribe any time. Private,
+            never shared or sold. Applying is not a commitment.
           </p>
         ) : null}
         {step === 1 || step === 2 ? <p className={f.autoNote}>Tap an answer to continue.</p> : null}

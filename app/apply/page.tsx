@@ -3,7 +3,7 @@ import ApplicationForm from "@/components/ApplicationForm";
 import FunnelShell from "@/components/FunnelShell";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
-import { INVESTOR_TYPES, PARTICIPATION_INTEREST } from "@/config/investor";
+import { CONTRIBUTION, INVESTOR_TYPES, PARTICIPATION_INTEREST } from "@/config/investor";
 
 export const metadata: Metadata = { title: "Apply for a call with Michael" };
 export const dynamic = "force-dynamic";
@@ -32,17 +32,6 @@ export default async function ApplyPage({ searchParams }: { searchParams: SP }) 
     <FunnelShell
       step={0}
       eyebrow="Stakeholder application"
-      title={
-        <>
-          Apply for your seat in the <em>Venture Studio.</em>
-        </>
-      }
-      intro={
-        <p>
-          A few quick questions, then pick a time with CEO Michael Gegelman on the same page. About two minutes.
-          Michael reads every answer before your call.
-        </p>
-      }
     >
       <div className="panel">
         <ApplicationForm
@@ -50,6 +39,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: SP }) 
           prefill={prefill}
           investorTypes={INVESTOR_TYPES}
           participation={PARTICIPATION_INTEREST}
+          contribution={CONTRIBUTION}
         />
       </div>
     </FunnelShell>

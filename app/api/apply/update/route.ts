@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   CLASS_INTEREST,
+  CONTRIBUTION,
   FIELDS,
   INVESTOR_PIPELINE,
   INVESTOR_SEGMENT,
@@ -30,6 +31,8 @@ export async function POST(req: Request) {
     participationInterest: clean(body.participationInterest, 40),
     heardFrom: clean(body.heardFrom, 200),
     questions: clean(body.questions, 2000),
+    contribution: clean(body.contribution, 40),
+    contributionDetail: clean(body.contributionDetail, 1000),
   };
   const final = body.final === true;
   const g = ghl("apply-complete");
@@ -50,11 +53,8 @@ export async function POST(req: Request) {
     const lines = [
       "Stakeholder application completed.",
       `Describes themselves as: ${labelOf(INVESTOR_TYPES, a.investorType) || "not given"}`,
-      `Organization: ${a.organization || "not given"}`,
-      `State or country: ${a.state || "not given"}`,
       `Interested in: ${labelOf(PARTICIPATION_INTEREST, a.participationInterest) || "not given"}`,
-      `Heard about us from: ${a.heardFrom || "not given"}`,
-      `Questions for the call: ${a.questions || "none"}`,
+      `Could contribute: ${labelOf(CONTRIBUTION, a.contribution) || "not given"}${a.contributionDetail ? `. In their words: ${a.contributionDetail}` : ""}`,
     ];
     await g.addNote(s.contactId, lines.join(String.fromCharCode(10)));
 

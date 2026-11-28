@@ -1,15 +1,14 @@
 .form {
   display: grid;
-  gap: 22px;
+  gap: 16px;
 }
 .row {
   display: grid;
-  gap: 22px;
+  gap: 10px;
 }
-@media (min-width: 640px) {
-  .row2 {
-    grid-template-columns: 1fr 1fr;
-  }
+/* Two fields side by side on every screen (first and last name are short). */
+.row2 {
+  grid-template-columns: 1fr 1fr;
 }
 .field {
   display: grid;
@@ -32,17 +31,21 @@
 .textarea,
 .select {
   width: 100%;
-  min-height: 58px;
-  padding: 14px 18px;
+  min-height: 50px;
+  padding: 11px 14px;
   border: 1.5px solid #b9ad97;
   border-radius: var(--radius-sm);
   background: var(--white);
   color: var(--ink);
   font: inherit;
-  font-size: 1.1rem;
+  font-size: 17px;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: #8a8172;
 }
 .textarea {
-  min-height: 130px;
+  min-height: 90px;
   resize: vertical;
 }
 .input:focus,
@@ -154,14 +157,14 @@
 /* Checkbox */
 .check {
   display: flex;
-  gap: 14px;
+  gap: 10px;
   align-items: flex-start;
-  font-size: 1.05rem;
+  font-size: 14px;
   cursor: pointer;
 }
 .check input {
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   margin: 1px 0 0;
   accent-color: var(--ink);
   flex: none;
@@ -173,7 +176,7 @@
   gap: 14px 20px;
   align-items: center;
   justify-content: space-between;
-  margin-top: 26px;
+  margin-top: 18px;
 }
 .back {
   background: none;
@@ -197,8 +200,8 @@
 /* ---------- Step header: progress, question, reassurance ---------- */
 .head {
   display: grid;
-  gap: 10px;
-  margin-bottom: 22px;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 .progress {
   display: grid;
@@ -240,7 +243,7 @@
 }
 .fields {
   display: grid;
-  gap: 18px;
+  gap: 10px;
 }
 .reassure {
   margin: 0;
@@ -277,13 +280,28 @@
 }
 
 .checkText {
-  font-size: 0.98rem;
+  font-size: 13.5px;
   line-height: 1.45;
   color: var(--ink-muted);
 }
 .consent {
-  margin: 14px 0 0;
-  font-size: 0.88rem;
+  margin: 12px 0 0;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--ink-muted);
+}
+/* Optional-step note and the contribution follow-up. */
+.optionalNote {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.select.placeholderish {
+  color: #8a8172;
+}
+
+/* Let wide rows (the swipeable date and time rows) scroll inside the box instead of widening it. */
+.form > *,
+.stepAnim > * {
+  min-width: 0;
 }

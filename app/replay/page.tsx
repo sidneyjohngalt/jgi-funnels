@@ -5,7 +5,7 @@ import PlainQuestions from "@/components/PlainQuestions";
 import RawEmbed from "@/components/RawEmbed";
 import { ButtonLink, DryRunBanner, Placeholder } from "@/components/ui";
 import c from "@/components/plain.module.css";
-import { INVESTOR_TYPES, PARTICIPATION_INTEREST } from "@/config/investor";
+import { CONTRIBUTION, INVESTOR_TYPES, PARTICIPATION_INTEREST } from "@/config/investor";
 import { FOUNDER_FILM, MEDIA, QUESTIONS_BEFORE_BRIEFING, REPLAY, WEBINARKIT } from "@/content/investor";
 import FounderFilm from "@/components/FounderFilm";
 import Video from "@/components/Video";
@@ -54,7 +54,7 @@ export default function ReplayPage() {
           </p>
           <div className={c.embed}>
             <div className="panel">
-              <ApplicationForm fromWebinar prefill={{}} investorTypes={INVESTOR_TYPES} participation={PARTICIPATION_INTEREST} />
+              <ApplicationForm fromWebinar prefill={{}} investorTypes={INVESTOR_TYPES} participation={PARTICIPATION_INTEREST} contribution={CONTRIBUTION} />
             </div>
           </div>
         </section>

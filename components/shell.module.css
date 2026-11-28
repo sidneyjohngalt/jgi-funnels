@@ -5,7 +5,7 @@
   color: var(--ink);
 }
 .main {
-  padding: clamp(40px, 7vw, 80px) var(--pad) clamp(64px, 9vw, 104px);
+  padding: clamp(24px, 5vw, 64px) clamp(14px, 4vw, 40px) clamp(48px, 8vw, 96px);
   min-height: 70vh;
 }
 .glow {
@@ -53,13 +53,14 @@
   margin: 0 0 12px;
 }
 .stepsWrap {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .aside {
   min-width: 0;
   margin-top: 32px;
 }
 .primary :global(.panel) {
+  padding: clamp(18px, 4vw, 30px);
   border: 1px solid var(--hairline);
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(30, 28, 25, 0.04), 0 12px 32px -20px rgba(30, 28, 25, 0.25);

@@ -117,6 +117,7 @@ export function ghl(event: GhlEvent) {
       lastName?: string;
       email?: string;
       phone?: string;
+      companyName?: string;
       tags?: string[];
       source?: string;
       customFields?: CustomFieldValue[];
@@ -129,6 +130,7 @@ export function ghl(event: GhlEvent) {
         phone: input.phone,
         source: input.source ?? "JGI Funnels: stakeholder application",
       };
+      if (input.companyName) body.companyName = input.companyName;
       const tags = withTest(input.tags ?? []);
       if (tags.length) body.tags = tags;
       const cf = cleanFields(input.customFields);

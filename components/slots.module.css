@@ -1,63 +1,125 @@
+/* Booking step, compact (27 Nov): dates on one row, times on one row (swipe sideways if they do not fit). */
 .wrap {
   display: grid;
-  gap: 32px;
+  gap: 18px;
 }
 .loading {
   color: var(--ink-muted);
 }
-.h {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin-bottom: 14px;
+.sample {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gold-text);
 }
-.zone {
-  margin: -6px 0 14px;
-  color: var(--ink-muted);
-  font-size: 0.98rem;
+.sample strong {
+  font: 500 11px/1.4 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  margin-right: 6px;
+  border: 1px solid var(--gold-text);
+  border-radius: 999px;
 }
-.days {
+
+/* Honest scarcity: the real raise, and the real number of open times. */
+.scarcity {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 10px;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--ivory);
+}
+.raiseTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+}
+.raiseTop strong {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 22px;
+}
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #e6dcc8;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold-grad);
+}
+.left {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.left strong {
+  color: var(--ink);
+}
+
+.h {
+  margin: 0 0 8px;
+  font: 700 15px/1.3 var(--font-body);
+  color: var(--ink);
+}
+.h span {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.days,
+.times {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.days::-webkit-scrollbar,
+.times::-webkit-scrollbar {
+  display: none;
 }
 .day,
 .time {
+  flex: 1 0 auto;
   border: 1.5px solid var(--hairline);
   background: var(--white);
   color: var(--ink);
   border-radius: var(--radius-sm);
   font: inherit;
   cursor: pointer;
-  min-height: 58px;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .day {
   display: grid;
-  gap: 2px;
-  padding: 12px 8px;
+  gap: 0;
+  min-width: 52px;
+  padding: 7px 6px;
   text-align: center;
 }
 .wd {
   font-family: var(--font-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 .dt {
   font-weight: 700;
-  font-size: 1.1rem;
-}
-.times {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 10px;
+  font-size: 15px;
+  white-space: nowrap;
 }
 .time {
+  min-width: 0;
+  padding: 10px 10px;
   font-weight: 700;
-  font-size: 1.1rem;
-  padding: 12px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 .day:hover,
 .time:hover {
@@ -74,13 +136,16 @@
 .confirm {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 12px 20px;
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--hairline);
-  padding-top: 24px;
+  padding-top: 16px;
 }
 .summary {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 15px;
+}
+.wrap > * {
+  min-width: 0;
 }

@@ -20,7 +20,7 @@ export default function FunnelShell({
 }: {
   step?: 0 | 1 | 2;
   eyebrow?: string;
-  title: ReactNode;
+  title?: ReactNode;
   intro?: ReactNode;
   children: ReactNode;
   aside?: ReactNode;
@@ -40,7 +40,7 @@ export default function FunnelShell({
               </div>
             ) : null}
             {eyebrow ? <p className={s.kicker}>{eyebrow}</p> : null}
-            <h1 className={s.title}>{title}</h1>
+            {title ? <h1 className={s.title}>{title}</h1> : null}
             {intro ? <div className={s.intro}>{intro}</div> : null}
             {children}
           </div>

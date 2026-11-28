@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import s from "./slots.module.css";
 import f from "./forms.module.css";
-import { Button, Placeholder } from "./ui";
+import { Button, RAISE } from "./ui";
+import BookingToasts from "./BookingToasts";
 
 type SlotsResponse = { ok: boolean; mode: "live" | "sample"; slots: string[]; durationMinutes: number; message?: string };
 
@@ -80,13 +81,41 @@ export default function SlotPicker() {
   if (loadError) return <div className={f.formError} role="alert">{loadError}</div>;
   if (!data) return <p className={s.loading}>Loading available times...</p>;
 
+  const pct = Math.round((RAISE.raised / RAISE.total) * 100);
+  const openTimes = data.slots.length;
+
   return (
     <div className={s.wrap}>
+      {/* Honest scarcity: the real raise figures, and the real number of open times on Michael's calendar. */}
+      <div className={s.scarcity}>
+        <div className={s.raiseTop}>
+          <span>
+            <strong>${(RAISE.raised / 1e6).toFixed(3)}M</strong> committed
+          </span>
+          <span>
+            of <strong>${(RAISE.total / 1e6).toFixed(2)}M</strong>
+          </span>
+        </div>
+        <div className={s.bar} aria-hidden="true">
+          <div className={s.barFill} style={{ width: `${pct}%` }} />
+        </div>
+        <p className={s.left}>
+          {pct}% of the raise committed.{" "}
+          {openTimes ? (
+            <>
+              <strong>
+                {openTimes} {openTimes === 1 ? "time" : "times"}
+              </strong>{" "}
+              open with Michael in the next {byDay.size} days.
+            </>
+          ) : null}
+        </p>
+      </div>
+
       {data.mode === "sample" ? (
-        <Placeholder
-          title="Sample times"
-          note="These are sample times for the preview. Michael's real calendar connects here once it is set up."
-        />
+        <p className={s.sample}>
+          <strong>Preview</strong>Sample times. Michael&apos;s real calendar connects here once it is set up.
+        </p>
       ) : null}
 
       {byDay.size === 0 ? (
@@ -94,7 +123,7 @@ export default function SlotPicker() {
       ) : (
         <>
           <div>
-            <h2 className={s.h}>1. Choose a day</h2>
+            <h2 className={s.h}>Choose a day</h2>
             <div className={s.days} role="group" aria-label="Available days">
               {Array.from(byDay.keys()).map((k) => {
                 const l = dayLabel(k);
@@ -120,8 +149,9 @@ export default function SlotPicker() {
 
           {day ? (
             <div>
-              <h2 className={s.h}>2. Choose a time</h2>
-              <p className={s.zone}>Times are shown in your time zone ({zoneLabel}).</p>
+              <h2 className={s.h}>
+                Choose a time <span>({zoneLabel} time)</span>
+              </h2>
               <div className={s.times} role="group" aria-label={`Times on ${dayLabel(day).full}`}>
                 {(byDay.get(day) ?? []).map((iso) => (
                   <button
@@ -155,6 +185,7 @@ export default function SlotPicker() {
           </div>
         </>
       )}
+      <BookingToasts />
     </div>
   );
 }

@@ -143,6 +143,17 @@ export const CLASS_INTEREST: Record<string, string> = {
   unsure: "Not sure",
 };
 
+/** Optional question on the last step, 27 Nov (Sidney). Written to the application note for Michael's brief. */
+export const CONTRIBUTION: Choice[] = [
+  { value: "network", label: "Network and introductions" },
+  { value: "expertise", label: "Industry expertise" },
+  { value: "capital", label: "Capital" },
+  { value: "advisor-clients", label: "Advisor clients (offering Advisor Transformation)" },
+  { value: "technology", label: "Technology or product" },
+  { value: "marketing", label: "Marketing or media" },
+  { value: "other", label: "Something else" },
+];
+
 export type ApplicationAnswers = {
   firstName: string;
   lastName: string;
@@ -154,6 +165,8 @@ export type ApplicationAnswers = {
   participationInterest?: string;
   heardFrom?: string;
   questions?: string;
+  contribution?: string;
+  contributionDetail?: string;
 };
 
 /**
