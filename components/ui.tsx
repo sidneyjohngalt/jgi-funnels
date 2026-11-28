@@ -118,15 +118,15 @@ export function Placeholder({
 }
 
 /* ---------------- Raise progress ---------------- */
-export const RAISE = { total: 7_140_000, raised: 2_417_000, remaining: 4_719_984 };
+export const RAISE = { total: 7_140_000, committed: 2_417_000, remaining: 4_719_984 };
 
 export function RaiseProgress({ light }: { light?: boolean } = {}) {
-  const pct = Math.round((RAISE.raised / RAISE.total) * 100);
+  const pct = Math.round((RAISE.committed / RAISE.total) * 100);
   return (
-    <div className={cx(s.raise, light && s.lightRaise)} aria-label={`$2.417M raised of $7.14M, ${pct} percent committed`}>
+    <div className={cx(s.raise, light && s.lightRaise)} aria-label={`$2.417M committed of $7.14M, ${pct} percent`}>
       <div className={s.raiseNums}>
         <span>
-          <strong>$2.417M</strong> raised
+          <strong>$2.417M</strong> committed
         </span>
         <span>
           of <strong>$7.14M</strong>
@@ -136,7 +136,7 @@ export function RaiseProgress({ light }: { light?: boolean } = {}) {
         <div className={s.raiseFill} style={{ width: `${pct}%` }} />
       </div>
       <Muted as="span">
-        {pct}% committed · $4,719,984 to go, in contractual participation units
+        {pct}% of the total · $4,719,984 to go, in contractual participation units
       </Muted>
     </div>
   );

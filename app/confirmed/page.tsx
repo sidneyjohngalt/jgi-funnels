@@ -138,7 +138,7 @@ export default async function ConfirmedPage() {
           intro={
             <>
               <p>{WHY_NOW}</p>
-              <p>Michael, in a few minutes, on the questions most people research before a call like this.</p>
+              <p>Michael, in about six minutes. The first minute is his welcome; the rest covers what most people check before a call like this.</p>
             </>
           }
         >
@@ -146,7 +146,7 @@ export default async function ConfirmedPage() {
             <Video
               src={MEDIA.welcomeFromMichael}
               title="Michael before your call"
-              placeholderNote="Main video from Michael: due diligence (what search and AI tools say about us, and what we did when things went wrong) or a dated, outside reason why now. Opens with a 60 second summary, then chapters."
+              placeholderNote="Main video from Michael, about 6 minutes, in chapters. The first minute is his welcome. Then due diligence: who we are, what a search and AI tools say about us, and what we did when something went wrong, plus a dated, outside reason why now."
               trackLabel="Main video from Michael"
             />
           </TrackedSection>
@@ -205,7 +205,7 @@ export default async function ConfirmedPage() {
           label="Short answers"
           id="answers"
           title="Straight answers to the questions people ask."
-          intro={<p>Read the short answer, or watch Michael answer it himself. Nothing you ask will be off limits on the call.</p>}
+          intro={<p>Every answer is here in full. Where there is a video, Michael answers it himself. Nothing you ask will be off limits on the call.</p>}
         >
           <QuestionVideos items={QUESTIONS_BEFORE_CALL} tracked />
         </Chapter>

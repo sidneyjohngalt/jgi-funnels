@@ -64,7 +64,7 @@ export const MEDIA = {
   },
   landerIntro: null as string | null, // TODO(Sidney): 60 to 90 second video, Michael on what the briefing covers and who it is for
   registeredMain: null as string | null, // TODO(Sidney): main video on /registered: due diligence or "why now"
-  welcomeFromMichael: null as string | null, // TODO(Sidney): main video on /confirmed: due diligence or "why now", not a general welcome
+  welcomeFromMichael: null as string | null, // TODO(Sidney): main video on /confirmed: the 6-minute due diligence video, first minute is the welcome (Sidney OK, 28 Nov; script: section 1 of the scripts doc)
   founderFilm: "https://jgi-media.b-cdn.net/founder-story-1080.mp4" as string | null,
   appExplainer: "https://jgi-media.b-cdn.net/et-film/ET-App-Explainer-1080p.mp4" as string | null,
   proformaExplainer: null as string | null, // TODO(Sidney)
@@ -142,7 +142,19 @@ export const DATA_ROOM: DataRoomSection[] = [
  * Facts come only from the brief, the prospectus and the investor teaser.
  * TODO(Sidney): approve the wording.
  */
-export type QA = { question: string; answer: string; src: string | null; minutes?: number };
+export type QA = {
+  question: string;
+  answer: string;
+  src: string | null;
+  minutes?: number;
+  /** false = text only, no video slot. */
+  video?: boolean;
+  /** Note on the video placeholder while there is no video. */
+  videoNote?: string;
+  link?: { href: string; label: string };
+  /** Marked placeholders still to clear, e.g. "COUNSEL: ..." or "CHECK Michael: ...". */
+  flags?: string[];
+};
 
 export const QUESTIONS_BEFORE_BRIEFING: QA[] = [
   {
@@ -171,36 +183,80 @@ export const QUESTIONS_BEFORE_BRIEFING: QA[] = [
   },
 ];
 
+/**
+ * Confirmation page questions (Sidney approved the list and order, 28 Nov, via HQ; Needs Sidney 120 and 121).
+ * Every answer is complete as text; the video is a bonus (older readers read). Paragraphs are split on a blank
+ * line. `video: false` = text only. `flags` show as marked placeholders on the page until cleared.
+ * Scripts: section 6 of the Confirmation page video scripts doc. Michael records 1, 2, 5 and 7 first.
+ * Revisit the list after the first 10 calls, using play rates and Michael's notes.
+ */
 export const QUESTIONS_BEFORE_CALL: QA[] = [
   {
-    question: "How do contractual participation units work?",
+    question: "Who is behind this, and how can I check you?",
     answer:
-      "Participation is set out in the Venture Studio Stakeholder Agreement. Depending on your seat, it can include revenue, project and acquisition participation. Units are not stock and carry only the rights the signed agreement gives them. The full terms are in the data room.",
+      "John Galt Institute, Inc. is based at 101 N. Tryon St. in Charlotte, North Carolina, and has been incorporated since 2013. CEO Michael Gegelman built the first estate organizer for his own clients in 2001, version 2.0 reached about 400 advisor offices, and he has led the company since 2014. He works with three co-founders: T.D. Mangrum, Chief Operating Officer, Mair Ahmed, Chief Technology Officer, and Sidney Pengilly, Chief Strategy Officer.\n\nYou do not have to take our word for any of it. The incorporation papers, the Stakeholder Prospectus and the agreement are in the data room, and you are welcome to search for us and bring whatever you find to the call.",
     src: null,
+    flags: ["CHECK Michael: state of incorporation"],
   },
   {
-    question: "What does the raise pay for, and how is it going?",
+    question: "What is a contractual participation unit, and what is it not?",
     answer:
-      "It funds the Assembly to Launch stage: building and launching version 4.0 of Estate Transformation and Advisor Transformation, advisor onboarding, reaching families directly, the referral engine, legal and compliance readiness, and working capital. $2.417M of $7.14M is raised so far.",
+      "A contractual participation unit is a right written into the Venture Studio Stakeholder Agreement, such as project, revenue or acquisition participation, depending on your seat. It is not stock, it gives no ownership of or vote in the company, and it promises no payment. Only the signed agreement creates any right, and the full terms are in the data room.",
     src: null,
+    flags: ["COUNSEL: wording to be reviewed"],
   },
   {
-    question: "Where is the app today?",
+    question: "Where is this going, and what does the raise pay for?",
     answer:
-      "Version 4.0 is in build as a phone-first app, and Michael will show you where it stands on the call. It builds on versions used in about 400 advisor offices on thousands of estates.",
+      "We are early stage, so here is the road first. Version 4.0 of Estate Transformation is being built in house as a phone-first app. The plan follows steps rather than dates on a wall: build it, test it with real families and advisors, launch carefully, measure, then grow. The product roadmap is in the data room.\n\nThe raise pays for that road, which we call the Assembly to Launch stage: building and launching version 4.0 of Estate Transformation and Advisor Transformation, advisor onboarding, reaching families directly, the referral program, privacy and security, legal and compliance readiness, and working capital. Of $7.14M in total, $2.417M is committed, from Michael's own financing of the work so far and earlier private financing, and $4,719,984 is still to come. The full use of proceeds is in the Stakeholder Prospectus.",
     src: null,
+    flags: ["COUNSEL: \"committed\" for earlier financing (Needs Sidney 115c)"],
   },
   {
-    question: "Who can take a seat?",
+    question: "What's the long-term opportunity, and how are the projections built?",
     answer:
-      "People who will take an active part, in one of three seats: Silver Collaborator, Gold Advisor or Platinum Capital Partner. Every seat is subject to company approval and a signed agreement.",
+      "The long-term opportunity is the size of what is coming. About $124 trillion in US wealth is expected to change hands through 2048 (Cerulli Associates), and every estate leaves a family to find, sort and value what was left behind.\n\nThe projections in our planning model are assumptions built from industry data. They can change, they are not promises, and they say nothing about what any participant will receive. The model and the sources behind it are in the Economics folder of the data room, so you can test each assumption yourself, ideally with your own adviser.",
     src: null,
+    videoNote: "On hold: script waits for Michael's updated proforma and counsel's review of the wording.",
+    flags: ["COUNSEL: wording to be reviewed"],
+  },
+  {
+    question: "What are the risks, including getting money back out?",
+    answer:
+      "This is an early stage company and version 4.0 is still being built, so plans can slip or cost more than we expect. People may take it up more slowly than we plan, the capital may not all come in, and no system can remove every privacy or security risk.\n\nGetting money back out is not easy. There is no market to sell units on, and there is no set date for any payment or exit. Any revenue participation follows the revenue the business actually earns, and payments can be delayed, reduced or not made at all.\n\nThe full list is in the Risk Factors section of the Stakeholder Prospectus. Please read it with your own attorney or CPA, and bring any concern to the call.",
+    src: null,
+    flags: ["COUNSEL: wording to be reviewed"],
+  },
+  {
+    question: "Where's the app today?",
+    answer:
+      "Version 4.0 is being built in house as a phone-first app, on the experience of version 2.0 in about 400 advisor offices. Version 3.0 was built but held back, because the technology was not yet good enough for what families needed. The app explainer on this page shows how it works, and Michael will show you the latest build on our call.",
+    src: null,
+    video: false,
+    link: { href: "#app-explainer", label: "Watch the app explainer" },
+    flags: ["CHECK Michael: where the build is today and when a first version is expected"],
+  },
+  {
+    question: "What would my role be, and what is expected of me?",
+    answer:
+      "Every seat takes an active part; we are not looking for passive money. Silver Collaborators help build and grow the product, Gold Advisors bring the advisor's view and help with adoption, and Platinum Capital Partners contribute capital and relationships. What each seat contributes and receives is written into the agreement, so you know what is expected before you decide.",
+    src: null,
+    flags: ["CHECK Michael: the time or effort each seat expects"],
+  },
+  {
+    question: "How much do I need, and who qualifies?",
+    answer:
+      "The minimum depends on the seat, and Michael will go through it with you on the call. Every participant is approved by the company, and approval can depend on fit, documentation and, where it applies, verification of accredited status.",
+    src: null,
+    video: false,
+    flags: ["CHECK Sidney: state the minimum per seat here once approved (Needs Sidney 84)", "COUNSEL: eligibility wording"],
   },
   {
     question: "What happens after our call?",
     answer:
-      "Only if you would like to go further: read the data room, review the Stakeholder Agreement with your own attorney or CPA, sign it electronically, then send your contribution by wire. You then receive a welcome pack and your onboarding.",
+      "Nothing is decided on the call. If you would like to go further, you sign the NDA to open the data room, review the agreement with your own attorney or CPA and, when you are ready, sign it electronically. The company then approves each participant. Contributions are sent by wire, and you confirm the wire instructions with Michael by phone before sending anything. You then receive a welcome pack and your onboarding.",
     src: null,
+    video: false,
   },
 ];
 

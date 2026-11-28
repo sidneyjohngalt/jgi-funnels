@@ -185,38 +185,79 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
   );
 }
 
-export type QuestionVideo = { question: string; answer?: string; src: string | null; minutes?: number };
+export type QuestionVideo = {
+  question: string;
+  answer?: string;
+  src: string | null;
+  minutes?: number;
+  video?: boolean;
+  videoNote?: string;
+  link?: { href: string; label: string };
+  flags?: string[];
+};
 
-/** One short video per question, one per row, so each can be measured on its own. */
+/**
+ * One question per row, the question as its title, each measured on its own. The answer is complete as text;
+ * a video, where there is one, is a bonus. `video: false` rows are text only.
+ */
 export function QuestionVideos({ items, tracked }: { items: QuestionVideo[]; tracked?: boolean }) {
   return (
     <ol className={s.qv}>
       {items.map((v, i) => {
+        const hasVideo = v.video !== false;
+        const label = `${hasVideo ? "Question video" : "Question"}: ${v.question}`;
         const inner = (
           <>
             <div className={s.qvText}>
               <span className={s.qvN}>{String(i + 1).padStart(2, "0")}</span>
               <h3>{v.question}</h3>
-              {v.answer ? <p className={s.qvAnswer}>{v.answer}</p> : null}
+              {v.answer
+                ? v.answer.split("\n\n").map((para, j) => (
+                    <p key={j} className={s.qvAnswer}>
+                      {para}
+                    </p>
+                  ))
+                : null}
+              {v.link ? (
+                <p className={s.qvLink}>
+                  <a href={v.link.href}>{v.link.label}</a>
+                </p>
+              ) : null}
               {v.minutes ? <span className={s.qvLen}>{v.minutes} min</span> : null}
+              {v.flags?.length ? (
+                <ul className={s.qvFlags} aria-label="Placeholders still to clear">
+                  {v.flags.map((f) => (
+                    <li key={f}>
+                      <span>Placeholder</span> {f}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
-            <div>
-              {v.src ? (
-                <Video src={v.src} title={v.question} trackLabel={tracked ? `Question video: ${v.question}` : undefined} />
-              ) : (
-                <Placeholder video title="Short answer from Michael" note="1 to 3 minute video. Topic to confirm with Michael." />
-              )}
-            </div>
+            {hasVideo ? (
+              <div>
+                {v.src ? (
+                  <Video src={v.src} title={v.question} trackLabel={tracked ? label : undefined} />
+                ) : (
+                  <Placeholder
+                    video
+                    title="Short answer from Michael"
+                    note={v.videoNote ?? "1 to 3 minute video, script drafted. The answer is above in full."}
+                  />
+                )}
+              </div>
+            ) : null}
           </>
         );
+        const rowClass = hasVideo ? s.qvRow : `${s.qvRow} ${s.qvRowText}`;
         return (
           <li key={v.question}>
             {tracked ? (
-              <TrackedSection label={`Question video: ${v.question}`} className={s.qvRow}>
+              <TrackedSection label={label} className={rowClass}>
                 {inner}
               </TrackedSection>
             ) : (
-              <div className={s.qvRow}>{inner}</div>
+              <div className={rowClass}>{inner}</div>
             )}
           </li>
         );

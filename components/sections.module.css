@@ -473,11 +473,49 @@
   font-size: 0.95rem;
   color: var(--ink-muted);
 }
+.qvLink {
+  margin: 14px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.qvLink a {
+  color: var(--gold-text);
+  text-underline-offset: 3px;
+}
+:global(.glow) .qvLink a {
+  color: var(--gold);
+}
+.qvFlags {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+.qvFlags span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border: 1px dashed var(--gold-text);
+  border-radius: 4px;
+  font: 500 11px "Oswald Variable", Oswald, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
 @media (min-width: 820px) {
   .qvRow {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 48px;
     align-items: start;
+  }
+  .qvRowText {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qvRowText .qvAnswer {
+    max-width: 40em;
   }
 }
 
