@@ -177,9 +177,9 @@ export default function SlotPicker() {
                 {data.durationMinutes} minutes
               </p>
             ) : (
-              <p className={s.summary}>Choose a day and a time to continue.</p>
+              <p className={s.summary}>Pick a day and a time above.</p>
             )}
-            <Button type="button" variant="ink" onClick={book} disabled={!slot || busy}>
+            <Button type="button" variant="ink" onClick={book} disabled={!slot || busy} className={s.confirmBtn}>
               {busy ? "Booking..." : "Confirm this time"}
             </Button>
           </div>

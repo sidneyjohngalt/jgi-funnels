@@ -460,25 +460,34 @@ export default function ApplicationForm({
           ) : null}
         </div>
 
+        {/* One full-width button, a quiet Back link, one short line of small print. On the tap-to-answer steps the
+            button only appears once an answer is chosen (for people who came back to change it). */}
         <div className={f.actions}>
-          {step > 0 ? (
+          {step === 1 || step === 2 ? (
+            (step === 1 ? a.investorType : a.participationInterest) ? (
+              <Button type="submit" variant="ink" disabled={busy} className={f.submit}>
+                {busy ? "Saving..." : "Continue"}
+              </Button>
+            ) : null
+          ) : (
+            <Button type="submit" variant="ink" disabled={busy} className={f.submit}>
+              {busy ? "Saving..." : step === LAST_QUESTION ? "Continue to pick a time" : "Continue"}
+            </Button>
+          )}
+          {step === 0 ? (
+            <p className={f.consent}>
+              <svg className={f.lock} width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+                <path d="M3 6V4a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 11 7.5v5A1.5 1.5 0 0 1 9.5 14h-7A1.5 1.5 0 0 1 1 12.5v-5A1.5 1.5 0 0 1 2.5 6H3Zm1.5 0h3V4a1.5 1.5 0 0 0-3 0v2Z" fill="currentColor" />
+              </svg>
+              Private, never shared or sold. Not a commitment. By continuing you agree we may email you about your
+              application; unsubscribe any time.
+            </p>
+          ) : (
             <button type="button" className={f.back} onClick={() => setStep(step - 1)} disabled={busy}>
               Back
             </button>
-          ) : (
-            <span />
           )}
-          <Button type="submit" variant="ink" disabled={busy}>
-            {busy ? "Saving..." : step === LAST_QUESTION ? "Continue to pick a time" : "Continue"}
-          </Button>
         </div>
-        {step === 0 ? (
-          <p className={f.consent}>
-            By continuing, you agree we may email you about your application and call. Unsubscribe any time. Private,
-            never shared or sold. Applying is not a commitment.
-          </p>
-        ) : null}
-        {step === 1 || step === 2 ? <p className={f.autoNote}>Tap an answer to continue.</p> : null}
       </div>
     </form>
   );
