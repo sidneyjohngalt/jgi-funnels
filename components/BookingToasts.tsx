@@ -10,7 +10,6 @@ import s from "./toasts.module.css";
  */
 export default function BookingToasts() {
   const [items, setItems] = useState<RecentBooking[]>([]);
-  const [sample, setSample] = useState(false);
   const [i, setI] = useState(-1);
   const [shown, setShown] = useState(false);
   const [closed, setClosed] = useState(false);
@@ -20,7 +19,6 @@ export default function BookingToasts() {
       .then((r) => r.json())
       .then((d: { mode: string; items: RecentBooking[] }) => {
         setItems(d.items ?? []);
-        setSample(d.mode === "sample");
       })
       .catch(() => undefined);
   }, []);
@@ -52,7 +50,7 @@ export default function BookingToasts() {
     <div className={`${s.toast} ${shown ? s.in : ""}`} role="status" aria-live="polite" aria-hidden={!shown}>
       <span className={s.dot} aria-hidden="true" />
       <p>
-        {sample ? <span className={s.tag}>Preview sample</span> : null}
+        <span className={s.tag}>Just scheduled</span>
         <strong>{b.who}</strong> booked a call about a <strong>{b.seat} seat</strong>
         <span className={s.ago}>{b.ago}</span>
       </p>

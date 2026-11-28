@@ -112,11 +112,6 @@ export default function SlotPicker() {
         </p>
       </div>
 
-      {data.mode === "sample" ? (
-        <p className={s.sample}>
-          <strong>Preview</strong>Sample times. Michael&apos;s real calendar connects here once it is set up.
-        </p>
-      ) : null}
 
       {byDay.size === 0 ? (
         <p>There are no open times in the next week. We will be in touch to arrange one.</p>
