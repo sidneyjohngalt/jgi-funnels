@@ -76,7 +76,7 @@ Keep this list current. Each item shows a dashed **Placeholder** box on the page
 | Lander intro video (60 to 90 s) | `content/investor.ts` > `MEDIA.landerIntro` | Waiting |
 | Main video on /registered (due diligence or "why now") | `content/investor.ts` > `MEDIA.registeredMain` | Waiting |
 | Main video on /confirmed (6-minute due diligence video, first minute is the welcome; Sidney OK 28 Nov) | `content/investor.ts` > `MEDIA.welcomeFromMichael` | Script drafted (scripts doc, section 1); waiting on recording |
-| Question videos and their topics | `content/investor.ts` > `QUESTIONS_BEFORE_BRIEFING`, `QUESTIONS_BEFORE_CALL` | Call list: videos for 1, 2, 3, 4, 5 and 7 (6, 8, 9 text only); scripts in section 6 of the scripts doc (4 on hold for the updated proforma and counsel); Michael records 1, 2, 5 and 7 first. Briefing list: topics still to confirm |
+| Question videos and their topics | `content/investor.ts` > `QUESTIONS_BEFORE_BRIEFING`, `QUESTIONS_BEFORE_CALL` | Call list (8, Sidney 28 Nov): videos for 1, 2, 3, 4 and 6 (5, 7, 8 text only); scripts in section 6 of the scripts doc; Michael records 1, 2, 4 and 6 first. Briefing list: topics still to confirm |
 | WebinarKit replay embed | `content/investor.ts` > `WEBINARKIT.replay` | Waiting on Sidney |
 | Replay closing date and next session | `content/investor.ts` > `REPLAY` | Waiting on Sidney |
 | Email sender, text-from number and name | `content/investor.ts` > `CONTACT` (lines hide while empty) | Waiting on Sidney (texts after A2P) |

@@ -184,10 +184,12 @@ export const QUESTIONS_BEFORE_BRIEFING: QA[] = [
 ];
 
 /**
- * Confirmation page questions (Sidney approved the list and order, 28 Nov, via HQ; Needs Sidney 120 and 121).
+ * Confirmation page questions (Sidney approved the list and order, 28 Nov, via HQ; Needs Sidney 120 and 121;
+ * corrected 28 Nov 15:45 Chicago: risks question removed, question 4 is now "What's in it for me?").
  * Every answer is complete as text; the video is a bonus (older readers read). Paragraphs are split on a blank
  * line. `video: false` = text only. `flags` show as marked placeholders on the page until cleared.
- * Scripts: section 6 of the Confirmation page video scripts doc. Michael records 1, 2, 5 and 7 first.
+ * Scripts: section 6 of the Confirmation page video scripts doc. Michael records 1, 2, 4 and 6 first.
+ * Risk stays covered by the main video's "The hard parts" chapter and the data room Risk Factors.
  * Revisit the list after the first 10 calls, using play rates and Michael's notes.
  */
 export const QUESTIONS_BEFORE_CALL: QA[] = [
@@ -213,19 +215,11 @@ export const QUESTIONS_BEFORE_CALL: QA[] = [
     flags: ["COUNSEL: \"committed\" for earlier financing (Needs Sidney 115c)"],
   },
   {
-    question: "What's the long-term opportunity, and how are the projections built?",
+    question: "What's in it for me? Why would I take part?",
     answer:
-      "The long-term opportunity is the size of what is coming. About $124 trillion in US wealth is expected to change hands through 2048 (Cerulli Associates), and every estate leaves a family to find, sort and value what was left behind.\n\nThe projections in our planning model are assumptions built from industry data. They can change, they are not promises, and they say nothing about what any participant will receive. The model and the sources behind it are in the Economics folder of the data room, so you can test each assumption yourself, ideally with your own adviser.",
+      "Most people who take part start with the problem. Every estate leaves a family to find, sort and value what was left behind, and we want every family to inherit a finished file, not a project. Taking part now means helping build that from the start.\n\nWhat you can gain depends on your seat, as the agreement sets it out. A Gold Advisor can offer the platform to their own clients and stay connected with the heirs, which matters because more than 70% of heirs are likely to change advisors after inheriting. A Silver Collaborator takes a part in building and growing the product. A Platinum Capital Partner helps fund the launch stage.\n\nDepending on the seat, contractual participation units can include project, revenue and acquisition participation, but only as the signed agreement gives them. None of it is a promise of payment.\n\nThe opportunity is large. About $124 trillion in US wealth is expected to change hands through 2048, and more than 30 million US estates are expected to open by 2035. Our proforma shows projections built on industry data and real numbers. They are assumptions that can change, not promises, and they say nothing about what any participant will receive. The proforma and its sources are in the Economics folder of the data room, so you can test each assumption yourself, ideally with your own adviser.",
     src: null,
-    videoNote: "On hold: script waits for Michael's updated proforma and counsel's review of the wording.",
-    flags: ["COUNSEL: wording to be reviewed"],
-  },
-  {
-    question: "What are the risks, including getting money back out?",
-    answer:
-      "This is an early stage company and version 4.0 is still being built, so plans can slip or cost more than we expect. People may take it up more slowly than we plan, the capital may not all come in, and no system can remove every privacy or security risk.\n\nGetting money back out is not easy. There is no market to sell units on, and there is no set date for any payment or exit. Any revenue participation follows the revenue the business actually earns, and payments can be delayed, reduced or not made at all.\n\nThe full list is in the Risk Factors section of the Stakeholder Prospectus. Please read it with your own attorney or CPA, and bring any concern to the call.",
-    src: null,
-    flags: ["COUNSEL: wording to be reviewed"],
+    flags: ["COUNSEL: participation lines (what each seat can gain, what units can include)"],
   },
   {
     question: "Where's the app today?",
